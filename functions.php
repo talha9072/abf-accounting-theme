@@ -172,7 +172,49 @@ function abf_accounting_contact(): array
         'address'     => array('18 Thricknells Close', 'Luton, LU3 3RP'),
         'company'     => 'ABF Accounting Services Ltd',
         'company_no'  => '15299101',
+        'vat_no'      => '534 8505 81',
     );
+}
+
+/**
+ * The seller's legal details for receipts, invoices and payment pages (Lekan, Dec 2026):
+ * company, where it is registered, company and VAT numbers, registered office, email, phone.
+ *
+ * @return string[] Plain-text lines, in this order.
+ */
+function abf_accounting_company_lines(): array
+{
+    $c = abf_accounting_contact();
+
+    return array(
+        $c['company'] . '.',
+        __('Registered in England and Wales', 'abf-accounting'),
+        /* translators: %s: company registration number. */
+        sprintf(__('Company Registration Number: %s', 'abf-accounting'), $c['company_no']),
+        /* translators: %s: VAT registration number. */
+        sprintf(__('VAT Registration Number: %s', 'abf-accounting'), $c['vat_no']),
+        /* translators: %s: registered office address. */
+        sprintf(__('Registered office: %s', 'abf-accounting'), implode(', ', $c['address'])),
+        /* translators: 1: email address, 2: phone number. */
+        sprintf(__('Email: %1$s · Phone: %2$s', 'abf-accounting'), $c['email'], $c['phone']),
+    );
+}
+
+/**
+ * The same details as a small block for shop pages (thank-you, order, checkout, pay).
+ */
+function abf_accounting_company_details(string $extra_class = ''): string
+{
+    $c     = abf_accounting_contact();
+    $lines = abf_accounting_company_lines();
+    // Each item stays on one line; lines break only between items.
+    $items = static fn (array $parts): string => implode(' · ', array_map(static fn ($t) => '<span>' . esc_html($t) . '</span>', $parts));
+
+    return '<div class="abf-company-details' . ($extra_class ? ' ' . esc_attr($extra_class) : '') . '">'
+        . '<p class="abf-company-details__name">' . esc_html($lines[0]) . '</p>'
+        . '<p>' . $items(array($lines[1], $lines[2], $lines[3])) . '</p>'
+        . '<p>' . $items(array($lines[4], 'Email: ' . $c['email'], 'Phone: ' . $c['phone'])) . '</p>'
+        . '</div>';
 }
 
 /**

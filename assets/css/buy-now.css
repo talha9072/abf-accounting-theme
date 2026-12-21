@@ -1000,3 +1000,17 @@ html.abf-buy-open .abf-chat {
 		flex: none;
 	}
 }
+
+/* Seller details under the Payment step (company, registration, VAT, registered office). */
+.abf-buy__seller {
+	margin: 16px 0 0;
+	padding-top: 14px;
+	border-top: 1px solid #deebe2;
+	color: #64748b;
+	font-size: 12px;
+	line-height: 18px;
+}
+
+.abf-buy__seller span {
+	display: inline-block;
+}

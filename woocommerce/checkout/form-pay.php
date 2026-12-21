@@ -75,6 +75,7 @@ $abf_accounting_rows = array(
 				<span class="abf-summary__value"><?php echo wp_kses_post($order->get_formatted_order_total()); ?></span>
 			</div>
 		</div>
+		<?php echo abf_accounting_company_details(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 		<?php echo abf_accounting_shop_trust(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 	</aside>
 </form>

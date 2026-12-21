@@ -890,6 +890,44 @@
 	margin: 0;
 }
 
+/* ---------- Company details (receipts, order, checkout, pay) ---------- */
+
+.abf-company-details {
+	margin-top: 20px;
+	color: var(--abf-muted);
+	font-size: 13px;
+	line-height: 20px;
+}
+
+.abf-company-details p {
+	margin: 0;
+}
+
+.abf-company-details span {
+	display: inline-block;
+}
+
+.abf-company-details .abf-company-details__name {
+	color: var(--abf-ink);
+	font-weight: 700;
+}
+
+.abf-shop-summary .abf-company-details {
+	padding-top: 16px;
+	border-top: 1px solid rgba(9, 36, 45, 0.1);
+}
+
+/* On the dark order-received screen, under the receipt card. */
+.abf-company-details--receipt {
+	width: min(680px, 100%);
+	margin-top: 16px;
+	color: rgba(255, 255, 255, 0.62);
+}
+
+.abf-company-details--receipt .abf-company-details__name {
+	color: rgba(255, 255, 255, 0.86);
+}
+
 /* ---------- My Account ---------- */
 
 .abf-shop .woocommerce-account .woocommerce,

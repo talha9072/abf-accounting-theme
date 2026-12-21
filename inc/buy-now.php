@@ -1382,6 +1382,8 @@ function abf_buy_config(): array
         'terms'    => $terms ? get_permalink($terms) : home_url('/terms-and-conditions-for-one-off-services/'),
         'phone'    => abf_accounting_contact()['phone'],
         'phoneUri' => abf_accounting_contact()['phone_uri'],
+        // Seller details under the Payment step (Lekan, Dec 2026).
+        'seller'   => abf_accounting_company_lines(),
         // Codes go by email only; text messages join in once a Twilio account is added in settings.
         'sms'      => abf_buy_sms_ready(),
     );

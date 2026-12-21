@@ -610,7 +610,7 @@ function abf_accounting_order_received(): string
         abf_accounting_block_p('abf-status__kicker', esc_html($kicker))
         . abf_accounting_block_h(1, 'abf-status__title', esc_html($title))
         . abf_accounting_block_p('abf-status__text', esc_html($text))
-        . abf_accounting_block_html('<dl class="abf-receipt">' . $list . '</dl>')
+        . abf_accounting_block_html('<dl class="abf-receipt">' . $list . '</dl>' . abf_accounting_company_details('abf-company-details--receipt'))
         . abf_accounting_block_buttons(
             'abf-status__actions',
             array(
@@ -721,6 +721,17 @@ add_filter('woocommerce_my_account_my_orders_actions', 'abf_accounting_order_act
  */
 add_filter('woocommerce_order_details_status', '__return_empty_string');
 
+/**
+ * View order (My Account): ABF's legal details under the order, as on an invoice.
+ */
+add_action(
+    'woocommerce_view_order',
+    static function (): void {
+        echo abf_accounting_company_details(); // phpcs:ignore WordPress.Security.EscapeOutput
+    },
+    20
+);
+
 add_action(
     'woocommerce_view_order',
     static function (): void {
@@ -797,14 +808,14 @@ function abf_accounting_email_design(): array
         'woocommerce_email_body_background_color' => '#FFFFFF',
         'woocommerce_email_text_color'            => '#09242D',
         'woocommerce_email_footer_text_color'     => '#64748B',
+        // Every email (receipts, invoices, payment requests) ends with ABF's legal details; the
+        // "Questions?" line already gives the email and phone.
         'woocommerce_email_footer_text'           => sprintf(
-            /* translators: 1: phone, 2: email, 3: address, 4: company number. */
-            __('Questions? Call %1$s or email %2$s.<br>ABF Accounting Services Ltd · %3$s · Company no. %4$s', 'abf-accounting'),
+            /* translators: 1: phone, 2: email. */
+            __('Questions? Call %1$s or email %2$s.', 'abf-accounting'),
             $contact['phone'],
-            $contact['email'],
-            implode(', ', $contact['address']),
-            $contact['company_no']
-        ),
+            $contact['email']
+        ) . '<br><br>' . implode('<br>', array_map('esc_html', array_slice(abf_accounting_company_lines(), 0, 5))),
     );
 }
 

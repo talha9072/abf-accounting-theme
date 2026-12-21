@@ -261,6 +261,7 @@
 					<label class="abf-buy__check${state.errors.terms ? ' is-invalid' : ''}"><input type="checkbox" data-bind="terms"${state.terms ? ' checked' : ''}${invalid('terms')}><span>I agree to the <a href="${esc(cfg.terms)}" target="_blank" rel="noopener">Terms &amp; Conditions for One-Off Services</a></span></label>
 					${fieldError('terms')}
 					${actions('cancel', 'pay', 'Continue to your bank', { submit: true, backLabel: 'Cancel' })}
+					${seller()}
 				</form>`;
 		},
 	};
@@ -281,6 +282,15 @@
 		root.addEventListener('submit', onSubmit);
 		root.addEventListener('keydown', onKeydown);
 		root.addEventListener('paste', onPaste);
+	}
+
+	/** ABF's legal details under the payment form: name, registration, company and VAT numbers, office. */
+	function seller() {
+		const lines = Array.isArray(cfg.seller) ? cfg.seller : [];
+		if (!lines.length) {
+			return '';
+		}
+		return `<p class="abf-buy__seller">${lines.map((line) => `<span>${esc(line)}</span>`).join(' · ')}</p>`;
 	}
 
 	function render(focusFirst = true) {
